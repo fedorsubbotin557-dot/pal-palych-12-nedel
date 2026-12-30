@@ -1,23 +1,84 @@
 (function () {
   var config = window.SITE_CONFIG || {};
-  var url = String(config.TRIBUTE_URL || "").trim();
   var link = document.getElementById("go-link");
   var note = document.getElementById("go-note");
 
-  if (!link || !note) return;
+  var mode = String(config.PAYMENT_MODE || "").trim().toLowerCase();
+  var tribute = String(config.TRIBUTE_URL || "").trim();
+  if (!mode) mode = tribute ? "tribute" : "manual";
 
-  if (!url) {
-    link.href = "../";
-    link.textContent = "На главную";
-    link.classList.remove("btn-primary");
-    link.classList.add("btn-outline");
-    note.hidden = false;
+  // Tribute mode (на будущее): уводим на витрину.
+  if (mode === "tribute" && tribute) {
+    if (link) link.href = tribute;
+    if (note) note.hidden = true;
+    window.setTimeout(function () {
+      window.location.replace(tribute);
+    }, 400);
     return;
   }
 
-  link.href = url;
-  note.hidden = true;
-  window.setTimeout(function () {
-    window.location.replace(url);
-  }, 400);
+  // Manual mode: кнопка Telegram + необязательные реквизиты СБП.
+  var tgUrl = String(config.TELEGRAM_URL || "").trim();
+  var handle = String(config.TELEGRAM_HANDLE || "").trim();
+  if (!tgUrl && handle) tgUrl = "https://t.me/" + handle.replace(/^@+/, "");
+  if (tgUrl && !/^https?:\/\//i.test(tgUrl)) tgUrl = "https://t.me/" + tgUrl.replace(/^@+/, "");
+
+  var tgLinks = document.querySelectorAll("[data-tg-link]");
+  var i;
+  for (i = 0; i < tgLinks.length; i++) {
+    if (tgUrl) {
+      tgLinks[i].setAttribute("href", tgUrl);
+      tgLinks[i].hidden = false;
+    } else {
+      tgLinks[i].hidden = true;
+    }
+  }
+  if (note) note.hidden = !!tgUrl;
+
+  var sbpPhone = String(config.SBP_PHONE || "").trim();
+  var sbpRecipient = String(config.SBP_RECIPIENT || "").trim();
+  var details = document.getElementById("sbp-details");
+  var phoneEl = document.getElementById("sbp-phone");
+  var recipientEl = document.getElementById("sbp-recipient");
+  var recipientLine = document.getElementById("sbp-recipient-line");
+  var copyBtn = document.getElementById("sbp-copy");
+
+  if (details && phoneEl && sbpPhone) {
+    phoneEl.textContent = sbpPhone;
+    if (recipientEl && recipientLine) {
+      if (sbpRecipient) {
+        recipientEl.textContent = sbpRecipient;
+        recipientLine.hidden = false;
+      } else {
+        recipientLine.hidden = true;
+      }
+    }
+    details.hidden = false;
+    if (copyBtn) {
+      copyBtn.addEventListener("click", function () {
+        var done = function () {
+          copyBtn.textContent = "Номер скопирован";
+          window.setTimeout(function () {
+            copyBtn.textContent = "Скопировать номер";
+          }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(sbpPhone).then(done, function () {});
+        } else {
+          try {
+            var ta = document.createElement("textarea");
+            ta.value = sbpPhone;
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            done();
+          } catch (e) {}
+        }
+      });
+    }
+  }
 })();
