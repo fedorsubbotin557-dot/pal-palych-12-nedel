@@ -16,7 +16,7 @@
     source.type = "video/mp4";
     video.appendChild(source);
     var fallback = document.createTextNode(
-      "Видео не загрузилось. Обновите страницу или вернитесь в программу."
+      "Видео не загрузилось. Обнови страницу или вернись в программу."
     );
     video.appendChild(fallback);
     shell.replaceChildren(video);
