@@ -5,21 +5,80 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#fbf4e3">
-  <title>Переход к оплате — Тренер Пал Палыч</title>
+  <title>Оплата PDF — Тренер Пал Палыч</title>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/css/styles.css">
 </head>
-<body class="go-page">
-  <main class="go-card" id="main">
+<body class="go-page go-manual">
+  <main class="go-card go-card-wide" id="main">
     <a class="brand" href="../">
       <span class="brand-mark" aria-hidden="true">ПП</span>
       <span class="brand-copy"><strong>Пал Палыч</strong><em>тренер · 12 недель дома</em></span>
     </a>
     <p class="kicker">Оплата PDF</p>
-    <h1>Переходим к оплате…</h1>
-    <p>Оплата проходит на Tribute. После оплаты PDF приходит покупателю автоматически.</p>
-    <a class="btn btn-primary" id="go-link" href="../">Перейти к оплате</a>
-    <p class="go-note" id="go-note" hidden>Ссылка на оплату ещё не подключена. Она появится здесь после настройки Tribute.</p>
+    <h1>Оплата — переводом, вручную.</h1>
+    <p class="pay-lead">Никаких ботов и автосписаний: ты переводишь 990 ₽ или 1 480 ₽ по СБП, а файлы присылает живой человек — сразу после того, как увидит перевод.</p>
+
+    <div class="pay-plans" aria-label="Варианты покупки">
+      <article class="pay-plan">
+        <p class="pay-plan-tag">Только PDF</p>
+        <div class="pay-plan-price">990 ₽</div>
+        <p class="pay-plan-note">единоразово · без подписки</p>
+        <ul class="pay-plan-list">
+          <li>PDF «12 недель дома» — 12 страниц</li>
+          <li>36 тренировок, 15 упражнений, 3 рутины</li>
+          <li>Дневник и чек-лист внутри PDF</li>
+          <li>QR-демо техники</li>
+        </ul>
+      </article>
+      <article class="pay-plan pay-plan-featured">
+        <p class="pay-plan-tag">PDF + дневник</p>
+        <div class="pay-plan-price">1 480 ₽</div>
+        <p class="pay-plan-note">единоразово · без подписки</p>
+        <ul class="pay-plan-list">
+          <li>Всё, что входит в «Только PDF»</li>
+          <li>Печатный дневник «Дневник тренировок и питания» — 3 страницы A4</li>
+          <li>Комплект одним PDF — 15 страниц</li>
+          <li>Можно распечатать и вести от руки</li>
+        </ul>
+      </article>
+    </div>
+
+    <ol class="pay-steps">
+      <li>
+        <strong>Напиши в Telegram</strong>
+        <p>Нажми кнопку ниже — откроется чат. Скажи, какой вариант нужен: «Только PDF» или «PDF + дневник».</p>
+      </li>
+      <li>
+        <strong>Переведи по СБП</strong>
+        <p>Пришлю номер для перевода. Сумма — 990 ₽ или 1 480 ₽, один раз, без подписки.</p>
+      </li>
+      <li>
+        <strong>Пришли скриншот перевода</strong>
+        <p>Покажи, что оплата прошла. Я проверю поступление и всё подтвержу.</p>
+      </li>
+      <li>
+        <strong>Получи файлы</strong>
+        <p>Сразу после подтверждения пришлю PDF в чат. Всё, можно начинать.</p>
+      </li>
+    </ol>
+
+    <div class="pay-details" id="sbp-details" hidden>
+      <p class="pay-details-title">Перевод по СБП</p>
+      <p class="pay-details-line">Номер: <strong id="sbp-phone"></strong> <button type="button" class="pay-copy" id="sbp-copy">Скопировать номер</button></p>
+      <p class="pay-details-line" id="sbp-recipient-line" hidden>Получатель: <strong id="sbp-recipient"></strong></p>
+      <p class="pay-details-note">Перевод по номеру телефона — через СБП в приложении твоего банка.</p>
+    </div>
+
+    <div class="pay-contact">
+      <a class="btn btn-primary" data-tg-link href="#" target="_blank" rel="noopener" hidden>Написать в Telegram</a>
+      <a class="btn btn-outline" href="../">О программе</a>
+    </div>
+    <p class="go-note" id="go-note" hidden>Оплата ещё не подключена: контакт для связи появится здесь после настройки. Загляни чуть позже.</p>
+
+    <p class="pay-small">После оплаты сразу все PDF и все дневники будут на месте — в составе выбранного варианта. Файлы присылает живой человек, поэтому ошибиться невозможно: он проверит перевод и пришлёт ровно то, что нужно. Если что-то пошло не так — просто напиши, всё поправим.</p>
+
+    <p class="pay-disclaimer">18+ · Программа тренировок — информационно-образовательный материал. Не медицинская услуга. Перед началом проконсультируйся с врачом. При боли остановись.</p>
   </main>
   <script src="../assets/js/config.js"></script>
   <script src="../assets/js/go.js"></script>
