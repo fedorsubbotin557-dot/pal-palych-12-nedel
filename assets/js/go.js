@@ -23,14 +23,44 @@
   if (!tgUrl && handle) tgUrl = "https://t.me/" + handle.replace(/^@+/, "");
   if (tgUrl && !/^https?:\/\//i.test(tgUrl)) tgUrl = "https://t.me/" + tgUrl.replace(/^@+/, "");
 
+  var DEFAULT_TEXTS = {
+    pdf: "Привет! Я по поводу «12 недель дома». Хочу приобрести PDF за 990 рублей.",
+    diary: "Привет! Я по поводу «12 недель дома». Хочу приобрести PDF + дневник за 1 480 рублей.",
+    default: "Привет! Я по поводу «12 недель дома»."
+  };
+  var configTexts = {
+    pdf: config.TG_TEXT_PDF,
+    diary: config.TG_TEXT_DIARY,
+    default: config.TG_TEXT_DEFAULT
+  };
+  function tgText(plan) {
+    var t = String(configTexts[plan] || "").trim() || DEFAULT_TEXTS[plan] || DEFAULT_TEXTS.default;
+    return t;
+  }
+  function tgLinkWithText(base, text) {
+    // t.me/<ник>?text=... — открывает чат с вписанным сообщением (покупатель жмёт «Отправить»).
+    return base + (base.indexOf("?") >= 0 ? "&" : "?") + "text=" + encodeURIComponent(text);
+  }
+
   var tgLinks = document.querySelectorAll("[data-tg-link]");
   var i;
   for (i = 0; i < tgLinks.length; i++) {
     if (tgUrl) {
-      tgLinks[i].setAttribute("href", tgUrl);
+      tgLinks[i].setAttribute("href", tgLinkWithText(tgUrl, tgText("default")));
       tgLinks[i].hidden = false;
     } else {
       tgLinks[i].hidden = true;
+    }
+  }
+
+  var planLinks = document.querySelectorAll("[data-tg-plan]");
+  for (i = 0; i < planLinks.length; i++) {
+    var plan = planLinks[i].getAttribute("data-tg-plan") || "default";
+    if (tgUrl) {
+      planLinks[i].setAttribute("href", tgLinkWithText(tgUrl, tgText(plan)));
+      planLinks[i].hidden = false;
+    } else {
+      planLinks[i].hidden = true;
     }
   }
   if (note) note.hidden = !!tgUrl;
